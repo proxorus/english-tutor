@@ -17,3 +17,9 @@ def test_grammar_prerequisites_exist():
             assert prereq in all_ids, f"{t['id']}: prerequisite {prereq} not found"
         for conn in t["connects_to"]:
             assert conn in all_ids, f"{t['id']}: connects_to {conn} not found"
+
+def test_skill_topic_count():
+    with open("curriculum/topics.json") as f:
+        data = json.load(f)
+    skill_ids = [t["id"] for t in data["topics"] if t["id"].startswith("S")]
+    assert len(skill_ids) == 20, f"Expected 20 skill topics, got {len(skill_ids)}"
