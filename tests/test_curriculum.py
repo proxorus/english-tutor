@@ -1,4 +1,15 @@
-import json
+import json, os
+
+def test_all_grammar_topics_have_theory():
+    with open("curriculum/topics.json") as f:
+        data = json.load(f)
+    grammar_topics = [t for t in data["topics"] if t["id"].startswith("G")]
+    missing = []
+    for t in grammar_topics:
+        path = f"curriculum/topics/{t['id']}/theory.md"
+        if not os.path.exists(path):
+            missing.append(t["id"])
+    assert not missing, f"Missing theory.md for: {missing}"
 
 def test_grammar_topic_ids():
     with open("curriculum/topics.json") as f:
