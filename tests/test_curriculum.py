@@ -1,0 +1,19 @@
+import json
+
+def test_grammar_topic_ids():
+    with open("curriculum/topics.json") as f:
+        data = json.load(f)
+    grammar_ids = [t["id"] for t in data["topics"] if t["id"].startswith("G")]
+    assert len(grammar_ids) == 31, f"Expected 31 grammar topics, got {len(grammar_ids)}"
+
+def test_grammar_prerequisites_exist():
+    with open("curriculum/topics.json") as f:
+        data = json.load(f)
+    all_ids = {t["id"] for t in data["topics"]}
+    for t in data["topics"]:
+        if not t["id"].startswith("G"):
+            continue
+        for prereq in t["prerequisites"]:
+            assert prereq in all_ids, f"{t['id']}: prerequisite {prereq} not found"
+        for conn in t["connects_to"]:
+            assert conn in all_ids, f"{t['id']}: connects_to {conn} not found"
