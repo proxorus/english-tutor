@@ -34,3 +34,14 @@ def test_skill_topic_count():
         data = json.load(f)
     skill_ids = [t["id"] for t in data["topics"] if t["id"].startswith("S")]
     assert len(skill_ids) == 20, f"Expected 20 skill topics, got {len(skill_ids)}"
+
+def test_all_grammar_topics_have_examples():
+    with open("curriculum/topics.json") as f:
+        data = json.load(f)
+    grammar_topics = [t for t in data["topics"] if t["id"].startswith("G")]
+    missing = []
+    for t in grammar_topics:
+        path = f"curriculum/topics/{t['id']}/examples.md"
+        if not os.path.exists(path):
+            missing.append(t["id"])
+    assert not missing, f"Missing examples.md for: {missing}"
