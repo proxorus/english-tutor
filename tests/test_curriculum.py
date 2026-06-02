@@ -45,3 +45,17 @@ def test_all_grammar_topics_have_examples():
         if not os.path.exists(path):
             missing.append(t["id"])
     assert not missing, f"Missing examples.md for: {missing}"
+
+def test_all_skill_topics_have_theory_and_examples():
+    with open("curriculum/topics.json") as f:
+        data = json.load(f)
+    skill_topics = [t for t in data["topics"] if t["id"].startswith("S")]
+    missing_theory = []
+    missing_examples = []
+    for t in skill_topics:
+        if not os.path.exists(f"curriculum/topics/{t['id']}/theory.md"):
+            missing_theory.append(t["id"])
+        if not os.path.exists(f"curriculum/topics/{t['id']}/examples.md"):
+            missing_examples.append(t["id"])
+    assert not missing_theory, f"Missing theory.md: {missing_theory}"
+    assert not missing_examples, f"Missing examples.md: {missing_examples}"
