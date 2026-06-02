@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-06-01",
+  "topics": {},
+  "vocabulary_themes": {
+    "V01-daily-life": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V02-food-drink": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V03-travel": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V04-school-work": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V05-hobbies": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V06-health": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V07-shopping": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V08-nature": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V09-people": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V10-city-life": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V11-emotions": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V12-technology": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V13-culture": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V14-education": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V15-environment": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V16-society": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V17-workplace": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V18-arts": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V19-science": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null },
+    "V20-global-issues": { "words_introduced": 0, "words_mastered": 0, "last_practiced": null }
+  },
+  "skills": {
+    "reading": { "mastery": 0 },
+    "writing": { "mastery": 0 },
+    "listening": { "mastery": 0 },
+    "speaking": { "mastery": 0 }
+  },
+  "phonemes": {
+    "th-voiced":       { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "/ð/ as in 'this'" },
+    "th-unvoiced":     { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "/θ/ as in 'think'" },
+    "short-i":         { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "/ɪ/ as in 'ship'" },
+    "long-ee":         { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "/iː/ as in 'sheep'" },
+    "short-oo":        { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "/ʊ/ as in 'book'" },
+    "long-oo":         { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "/uː/ as in 'food'" },
+    "w-vs-v":          { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "wine vs vine" },
+    "h-dropping":      { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "initial /h/ in 'house'" },
+    "silent-letters":  { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "knife, write, calm" },
+    "word-stress":     { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "PHOto vs phoTOgraphy" },
+    "sentence-stress": { "mastery": 0, "last_practiced": null, "sessions_count": 0, "notes": "content vs function words" }
+  }
+}

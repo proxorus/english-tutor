@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "entries": [
+    {
+      "date": "2026-06-01",
+      "cefr_level": "B1",
+      "phase": "Phase 1",
+      "source": "initial_diagnostic",
+      "avg_mastery_phase_topics": 0,
+      "avg_mastery_all_topics": 0,
+      "notes": "Starting point — diagnostic pending"
+    }
+  ],
+  "current_cefr": "B1",
+  "cefr_goal": "B2"
+}
