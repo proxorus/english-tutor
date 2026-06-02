@@ -67,3 +67,38 @@ def test_cmd_due_returns_overdue_items():
         assert "G03-future-simple" not in ids
     finally:
         os.unlink(tmp.name)
+
+
+from scripts.srs_update import cmd_schedule
+
+def test_cmd_schedule_adds_new_item():
+    tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False)
+    json.dump({"version": "1.0", "queue": []}, tmp)
+    tmp.close()
+
+    try:
+        cmd_schedule(tmp.name, "G01-present-simple", quality=None)
+        data = json.load(open(tmp.name))
+        assert len(data["queue"]) == 1
+        assert data["queue"][0]["id"] == "G01-present-simple"
+        assert data["queue"][0]["next_review_date"] is None
+        assert data["queue"][0]["repentances"] == 0
+    finally:
+        os.unlink(tmp.name)
+
+def test_cmd_schedule_updates_existing_item():
+    tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False)
+    json.dump({
+        "version": "1.0",
+        "queue": [{"id": "G01-present-simple", "next_review_date": "2026-06-01", "repentances": 2, "easiness_factor": 2.5, "mastery": 3, "interval_days": 6}]
+    }, tmp)
+    tmp.close()
+
+    try:
+        cmd_schedule(tmp.name, "G01-present-simple", quality=4)
+        data = json.load(open(tmp.name))
+        assert len(data["queue"]) == 1
+        assert data["queue"][0]["repentances"] == 3
+        assert data["queue"][0]["mastery"] == 4
+    finally:
+        os.unlink(tmp.name)

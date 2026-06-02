@@ -56,6 +56,58 @@ def cmd_due(filepath):
     return due
 
 
+def cmd_schedule(filepath, item_id, quality):
+    """Schedule a topic after review. If quality is None, initial scheduling (first time)."""
+    data = load_json(filepath)
+    queue = data.get("queue", [])
+
+    existing = None
+    for item in queue:
+        if item["id"] == item_id:
+            existing = item
+            break
+
+    today = datetime.now().strftime("%Y-%m-%d")
+
+    if existing is None:
+        new_item = {
+            "id": item_id,
+            "next_review_date": None,
+            "repentances": 0,
+            "easiness_factor": 2.5,
+            "mastery": 0,
+            "last_review_date": None,
+            "interval_days": 0
+        }
+        if quality is not None:
+            result = calculate_sm2(0, 2.5, quality)
+            new_item["interval_days"] = result["interval_days"]
+            new_item["easiness_factor"] = result["easiness_factor"]
+            new_item["repentances"] = result["repentances"]
+            new_item["mastery"] = min(5, quality)
+            new_item["last_review_date"] = today
+            new_item["next_review_date"] = (datetime.now() + timedelta(days=result["interval_days"])).strftime("%Y-%m-%d")
+        queue.append(new_item)
+    else:
+        result = calculate_sm2(
+            existing["repentances"],
+            existing["easiness_factor"],
+            quality,
+            previous_interval=existing.get("interval_days", 0)
+        )
+        existing["interval_days"] = result["interval_days"]
+        existing["easiness_factor"] = result["easiness_factor"]
+        existing["repentances"] = result["repentances"]
+        existing["mastery"] = min(5, quality)
+        existing["last_review_date"] = today
+        existing["next_review_date"] = (datetime.now() + timedelta(days=result["interval_days"])).strftime("%Y-%m-%d")
+
+    data["queue"] = queue
+    data["last_updated"] = today
+    save_json(filepath, data)
+    return existing if existing else new_item
+
+
 def main():
     if len(sys.argv) < 3:
         print("Usage: python3 scripts/srs_update.py <command> --file <topics|vocab>")
@@ -82,6 +134,21 @@ def main():
     if command == "due":
         items = cmd_due(filepath)
         print(json.dumps(items, indent=2, ensure_ascii=False))
+    elif command == "schedule":
+        if len(sys.argv) < 5:
+            print("Usage: python3 scripts/srs_update.py schedule <id> --file <topics|vocab>")
+            sys.exit(1)
+        item_id = sys.argv[2]
+        cmd_schedule(filepath, item_id, quality=None)
+        print(f"Scheduled {item_id}")
+    elif command == "review":
+        if len(sys.argv) < 5:
+            print("Usage: python3 scripts/srs_update.py review <id> <quality> --file <topics|vocab>")
+            sys.exit(1)
+        item_id = sys.argv[2]
+        quality = int(sys.argv[3])
+        cmd_schedule(filepath, item_id, quality=quality)
+        print(f"Reviewed {item_id}, quality={quality}")
     else:
         print(f"Error: unknown command '{command}'")
         sys.exit(1)
