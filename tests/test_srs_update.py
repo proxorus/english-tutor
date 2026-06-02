@@ -36,3 +36,34 @@ def test_sm2_third_repetition_uses_previous_interval():
     r3 = calculate_sm2(2, 2.5, 4, previous_interval=6)
     assert r3["interval_days"] == 15
     assert r3["easiness_factor"] == 2.5
+
+
+import json, os, tempfile
+from datetime import datetime, timedelta
+from scripts.srs_update import cmd_due
+
+def test_cmd_due_returns_overdue_items():
+    today = datetime.now().strftime("%Y-%m-%d")
+    yesterday = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
+
+    data = {
+        "version": "1.0",
+        "queue": [
+            {"id": "G01-present-simple", "next_review_date": yesterday, "mastery": 1},
+            {"id": "G02-past-simple", "next_review_date": today, "mastery": 2},
+            {"id": "G03-future-simple", "next_review_date": None, "mastery": 0},
+        ]
+    }
+
+    tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False)
+    json.dump(data, tmp)
+    tmp.close()
+
+    try:
+        result = cmd_due(tmp.name)
+        ids = [item["id"] for item in result]
+        assert "G01-present-simple" in ids
+        assert "G02-past-simple" in ids
+        assert "G03-future-simple" not in ids
+    finally:
+        os.unlink(tmp.name)
