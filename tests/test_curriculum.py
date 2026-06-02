@@ -46,6 +46,15 @@ def test_all_grammar_topics_have_examples():
             missing.append(t["id"])
     assert not missing, f"Missing examples.md for: {missing}"
 
+def test_total_topics_count():
+    with open("curriculum/topics.json") as f:
+        data = json.load(f)
+    grammar_count = len([t for t in data["topics"] if t["id"].startswith("G")])
+    skill_count = len([t for t in data["topics"] if t["id"].startswith("S")])
+    assert grammar_count == 31, f"Expected 31 grammar, got {grammar_count}"
+    assert skill_count == 20, f"Expected 20 skills, got {skill_count}"
+    assert data["total_topics"] == 71, f"total_topics should be 71 (31G + 20S + 20V), got {data['total_topics']}"
+
 def test_all_skill_topics_have_theory_and_examples():
     with open("curriculum/topics.json") as f:
         data = json.load(f)
