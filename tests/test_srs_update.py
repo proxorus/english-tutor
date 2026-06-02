@@ -102,3 +102,35 @@ def test_cmd_schedule_updates_existing_item():
         assert data["queue"][0]["mastery"] == 4
     finally:
         os.unlink(tmp.name)
+
+
+from scripts.srs_update import cmd_archive_vocab
+
+def test_archive_moves_mastered_words():
+    vocab_tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False)
+    archive_tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False)
+
+    mastered_word = {"word": "routine", "translation": "распорядок", "mastery": 5, "review_count": 12, "interval_days": 30}
+    not_mastered = {"word": "assignment", "translation": "задание", "mastery": 3, "review_count": 5, "interval_days": 5}
+
+    json.dump({"version": "1.0", "groups": {"V01-daily-life": {"routine": mastered_word, "assignment": not_mastered}}}, vocab_tmp)
+    vocab_tmp.close()
+
+    json.dump({"version": "1.0", "description": "", "archived_at": None, "words": {}}, archive_tmp)
+    archive_tmp.close()
+
+    try:
+        result = cmd_archive_vocab(vocab_tmp.name, archive_tmp.name)
+        assert result["archived"] == 1
+        assert result["skipped"] == 1
+
+        vocab_data = json.load(open(vocab_tmp.name))
+        assert "routine" not in vocab_data["groups"]["V01-daily-life"]
+        assert "assignment" in vocab_data["groups"]["V01-daily-life"]
+
+        archive_data = json.load(open(archive_tmp.name))
+        assert "routine" in archive_data["words"]["V01-daily-life"]
+        assert archive_data["words"]["V01-daily-life"]["routine"]["final_mastery"] == 5
+    finally:
+        os.unlink(vocab_tmp.name)
+        os.unlink(archive_tmp.name)

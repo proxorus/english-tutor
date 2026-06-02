@@ -184,6 +184,53 @@ def cmd_schedule_vocab(filepath, group_id, word, translation=None, quality=None,
     return groups[group_id].get(word)
 
 
+ARCHIVE_TRIGGER_MASTERY = 5
+ARCHIVE_TRIGGER_REVIEWS = 10
+
+
+def cmd_archive_vocab(vocab_filepath, archive_filepath):
+    """Move mastered words (mastery>=5 and review_count>=10) to archive."""
+    vocab_data = load_json(vocab_filepath)
+    archive_data = load_json(archive_filepath)
+
+    groups = vocab_data.get("groups", {})
+    archived_words = archive_data.get("words", {})
+
+    archived_count = 0
+    skipped_count = 0
+
+    for group_id, words in list(groups.items()):
+        for word_id, entry in list(words.items()):
+            mastery = entry.get("mastery", 0) or entry.get("last_score", 0)
+            review_count = entry.get("review_count", 0)
+
+            if mastery >= ARCHIVE_TRIGGER_MASTERY and review_count >= ARCHIVE_TRIGGER_REVIEWS:
+                if group_id not in archived_words:
+                    archived_words[group_id] = {}
+
+                archived_words[group_id][word_id] = {
+                    "word": entry["word"],
+                    "translation": entry.get("translation", ""),
+                    "archived_from": entry.get("last_review_date", datetime.now().strftime("%Y-%m-%d")),
+                    "final_mastery": mastery,
+                    "total_reviews": review_count
+                }
+                del groups[group_id][word_id]
+                archived_count += 1
+            else:
+                skipped_count += 1
+
+    vocab_data["groups"] = groups
+    vocab_data["last_updated"] = datetime.now().strftime("%Y-%m-%d")
+    archive_data["words"] = archived_words
+    archive_data["archived_at"] = datetime.now().strftime("%Y-%m-%d")
+
+    save_json(vocab_filepath, vocab_data)
+    save_json(archive_filepath, archive_data)
+
+    return {"archived": archived_count, "skipped": skipped_count}
+
+
 def main():
     if len(sys.argv) < 3:
         print("Usage: python3 scripts/srs_update.py <command> [args] --file <topics|vocab>")
@@ -257,6 +304,14 @@ def main():
             quality = int(sys.argv[3])
             cmd_schedule(filepath, item_id, quality=quality)
             print(f"Reviewed {item_id}, quality={quality}")
+    elif command == "archive":
+        if is_vocab:
+            archive_path = "state/srs-vocab-archive.json"
+            result = cmd_archive_vocab(filepath, archive_path)
+            print(f"Archived: {result['archived']} words, Skipped: {result['skipped']} words")
+        else:
+            print("Archive command is only valid for --file vocab")
+            sys.exit(1)
     else:
         print(f"Error: unknown command '{command}'")
         sys.exit(1)
