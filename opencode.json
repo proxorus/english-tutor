@@ -1,0 +1,58 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "curator",
+  "instructions": ["AGENTS.md"],
+  "permission": {
+    "bash": {
+      "python3 *": "allow",
+      "git *": "allow",
+      "mkdir *": "allow",
+      "cp *": "allow",
+      "rm *": "allow",
+      "echo *": "allow",
+      "*": "ask"
+    }
+  },
+  "commands": {
+    "lesson": {
+      "description": "Start a standard English lesson session",
+      "agent": "curator"
+    },
+    "review": {
+      "description": "Generate weekly progress report",
+      "agent": "curator"
+    },
+    "checkpoint": {
+      "description": "Run bi-weekly proficiency assessment",
+      "agent": "curator"
+    },
+    "help-me": {
+      "description": "Low pressure mode with scaffolding and hints",
+      "agent": "curator"
+    },
+    "vocab": {
+      "description": "Focused vocabulary review session",
+      "agent": "curator"
+    },
+    "grammar": {
+      "description": "Targeted grammar practice",
+      "agent": "curator"
+    },
+    "speak": {
+      "description": "Speaking and pronunciation practice",
+      "agent": "curator"
+    },
+    "listen": {
+      "description": "Listening comprehension practice",
+      "agent": "curator"
+    },
+    "write": {
+      "description": "Writing practice with structured feedback",
+      "agent": "curator"
+    },
+    "read": {
+      "description": "Reading comprehension practice",
+      "agent": "curator"
+    }
+  }
+}
